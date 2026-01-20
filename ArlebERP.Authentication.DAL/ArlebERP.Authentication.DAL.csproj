@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\RolePlayHelper\RolePlayHelper\Back\EntityToolBox\EntityToolBox.csproj" />
+    <ProjectReference Include="..\..\..\..\EntityToolBox\EntityToolBox\EntityToolBox.csproj" />
     <ProjectReference Include="..\ArlebERP.Authentication.DL\ArlebERP.Authentication.DL.csproj" />
   </ItemGroup>
 

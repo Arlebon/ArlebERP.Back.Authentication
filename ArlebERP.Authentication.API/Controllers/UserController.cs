@@ -1,5 +1,6 @@
 ﻿using ArlebERP.Authentication.API.Mappers;
 using ArlebERP.Authentication.API.Models.User;
+using ArlebERP.Authentication.API.Services;
 using ArlebERP.Authentication.BLL.Services;
 using ArlebERP.Authentication.DL.Entities;
 using Microsoft.AspNetCore.Http;
@@ -12,10 +13,12 @@ namespace ArlebERP.Authentication.API.Controllers
     public class UserController : ControllerBase
     {
         private readonly UserService _userService;
+        private readonly AuthService _authService;
 
-        public UserController(UserService userService)
+        public UserController(UserService userService, AuthService authService)
         {
             _userService = userService;
+            _authService = authService;
         }
 
         [HttpPost("register")]
@@ -40,6 +43,9 @@ namespace ArlebERP.Authentication.API.Controllers
 
             User user = _userService.Login(form.Login, form.Password);
 
+            string token = _authService.GenerateToken(user);
+
+            return Ok(new {token});
         }
     }
 }
