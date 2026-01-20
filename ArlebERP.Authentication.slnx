@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../../RolePlayHelper/RolePlayHelper/Back/EntityToolBox/EntityToolBox.csproj" />
+  <Project Path="ArlebERP.Authentication.API/ArlebERP.Authentication.API.csproj" />
+  <Project Path="ArlebERP.Authentication.BLL/ArlebERP.Authentication.BLL.csproj" />
+  <Project Path="ArlebERP.Authentication.DAL/ArlebERP.Authentication.DAL.csproj" />
+  <Project Path="ArlebERP.Authentication.DL/ArlebERP.Authentication.DL.csproj" />
+</Solution>
