@@ -16,7 +16,7 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<ArlebERPAuthenticationContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+builder.Services.AddDbContext<ArlebERPAuthenticationContext>(o => o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services.AddScoped<UserRepository>();
 
@@ -59,5 +59,12 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ArlebERPAuthenticationContext>();
+    // Ceci va créer la base et appliquer toutes les migrations en attente
+    db.Database.Migrate();
+}
 
 app.Run();

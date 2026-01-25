@@ -14,8 +14,8 @@ namespace ArlebERP.Authentication.DAL.Database.Configs
             builder.ToTable("User_");
 
             builder.HasKey(u => u.Id)
-                .HasName("PK_User")
-                .IsClustered();
+                .HasName("PK_User");
+                //.IsClustered();
             builder.Property(u => u.Id)
                 .ValueGeneratedOnAdd();
 
