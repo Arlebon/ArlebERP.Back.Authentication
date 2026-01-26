@@ -1,3 +1,4 @@
+using ArlebERP.Authentication.API.Middlewares;
 using ArlebERP.Authentication.API.Services;
 using ArlebERP.Authentication.BLL.Services;
 using ArlebERP.Authentication.DAL.Database;
@@ -52,6 +53,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     //app.MapScalarApiReference();
 }
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 app.UseHttpsRedirection();
 

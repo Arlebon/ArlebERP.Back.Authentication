@@ -1,4 +1,5 @@
-﻿using ArlebERP.Authentication.DAL.Repositories;
+﻿using ArlebERP.Authentication.BLL.Exceptions.User;
+using ArlebERP.Authentication.DAL.Repositories;
 using ArlebERP.Authentication.DL.Entities;
 using Isopoh.Cryptography.Argon2;
 using System;
@@ -20,7 +21,7 @@ namespace ArlebERP.Authentication.BLL.Services
         {
             if (_userRepository.ExistByUsername(user.Username) || _userRepository.ExistByEmail(user.Email))
             {
-                throw new Exception("User with this username or email already exists");
+                throw new UserAlreadyExistsException();
             }
 
             user.Password = Argon2.Hash(user.Password);
@@ -34,12 +35,12 @@ namespace ArlebERP.Authentication.BLL.Services
 
             if (user == null)
             {
-                throw new NotImplementedException();
+                throw new UserBadRequestException();
             }
 
             if(!Argon2.Verify(user.Password, password))
             {
-                throw new NotImplementedException();
+                throw new UserBadRequestException();
             }
 
             return user;
